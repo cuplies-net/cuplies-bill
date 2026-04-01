@@ -1,0 +1,22 @@
+{
+  "app": {
+    "port": 3000,
+    "name": "Cuplies-Bill",
+    "secret": "rahasia-super-kuat"
+  },
+  "admin": {
+    "username": "admin",
+    "password": "admin",
+    "wa_otp": "6285334806065"
+  },
+  "mikrotik": {
+    "host": "192.168.8.1",
+    "user": "cuplies",
+    "password": "cuplies251289",
+    "port": 8715
+  },
+  "whatsapp": {
+    "admin_number": "6285334806065",
+    "session_folder": "whatsapp_auth"
+  }
+}

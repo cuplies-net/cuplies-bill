@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Login Admin | <%= settings.app.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+
+    <div class="super-glass-card">
+        <div class="logo-container">
+            <div class="logo-pulse"></div>
+            <img src="/img/logo.png" alt="Logo <%= settings.app.name %>" class="premium-logo">
+        </div>
+
+        <div class="brand-name">CUPLIES BILLING</div>
+
+        <form action="/admin/login" method="POST">
+            <div class="premium-input-group">
+                <input type="text" name="username" required>
+                <label>Username Admin</label>
+            </div>
+
+            <div class="premium-input-group">
+                <input type="password" name="password" required>
+                <label>Password Admin</label>
+            </div>
+
+            <button type="submit" class="ultimate-btn">ACCESS SYSTEM</button>
+        </form>
+    </div>
+</body>
+</html>

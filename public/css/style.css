@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+
+:root {
+    --primary-blue: #00f2fe;
+    --deep-blue: #4facfe;
+    --glass-bg: rgba(10, 25, 47, 0.75);
+    --accent-glow: rgba(0, 242, 254, 0.4);
+    
+    /* --- EDIT UKURAN DI SINI (UNTUK PC) --- */
+    --card-width-pc: 460px;       /* Lebar kotak login di PC */
+    --logo-size-pc: 150px;        /* Ukuran logo di PC */
+    --font-scale-pc: 1.1;         /* Perbesaran font di PC (1.1 = 110%) */
+}
+
+/* Base Reset */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    background: #020617;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+}
+
+/* Background Super Premium */
+.mesh-gradient {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        radial-gradient(at 0% 0%, rgba(79, 172, 254, 0.18) 0, transparent 55%),
+        radial-gradient(at 100% 100%, rgba(0, 242, 254, 0.12) 0, transparent 55%),
+        radial-gradient(at 50% 50%, rgba(10, 25, 47, 1) 0, #020617 100%);
+    z-index: -1;
+}
+
+/* Glass Card 2.0 */
+.super-glass-card {
+    position: relative;
+    width: 90%;
+    max-width: var(--card-width-pc); /* Menggunakan variabel di atas */
+    padding: 50px 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 
+        0 40px 100px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    box-sizing: border-box;
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.4s ease;
+}
+
+/* Hover effect pada kartu (opsional) */
+.super-glass-card:hover {
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    box-shadow: 0 40px 110px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 242, 254, 0.1);
+}
+
+/* Logo Section */
+.logo-container {
+    position: relative;
+    width: var(--logo-size-pc); /* Menggunakan variabel di atas */
+    height: var(--logo-size-pc);
+    margin: 0 auto 30px auto;
+}
+
+.logo-pulse {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--primary-blue);
+    opacity: 0.25;
+    animation: pulse 2.5s infinite;
+}
+
+.premium-logo {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    position: relative; z-index: 2;
+    filter: drop-shadow(0 0 20px var(--primary-blue));
+    border-radius: 50%;
+    transition: transform 0.5s ease;
+}
+
+.super-glass-card:hover .premium-logo {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* Brand Name */
+.brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: calc(1.5rem * var(--font-scale-pc)); /* Font dinamis */
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 30%, var(--primary-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Input Fields */
+.premium-input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.premium-input-group input {
+    width: 100%;
+    padding: 15px 0 10px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: calc(16px * var(--font-scale-pc));
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.premium-input-group label {
+    position: absolute; left: 10px; top: 15px;
+    color: rgba(255,255,255,0.3);
+    font-size: calc(15px * var(--font-scale-pc));
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.premium-input-group input:focus {
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+.premium-input-group input:focus ~ label,
+.premium-input-group input:valid ~ label {
+    top: -15px; 
+    font-size: 12px; 
+    color: var(--primary-blue);
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* Button Premium */
+.ultimate-btn {
+    width: 100%;
+    padding: 18px;
+    border: none; 
+    border-radius: 20px;
+    background: linear-gradient(45deg, var(--deep-blue), var(--primary-blue));
+    color: #020617; 
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0, 242, 254, 0.2);
+}
+
+.ultimate-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 242, 254, 0.4);
+    filter: brightness(1.1);
+}
+
+.ultimate-btn:active {
+    transform: translateY(0);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.25; }
+    50% { opacity: 0.1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE UNTUK HP (OTOMATIS) --- */
+@media (max-width: 768px) {
+    :root {
+        --card-width-pc: 90%; 
+        --logo-size-pc: 120px;
+        --font-scale-pc: 1;
+    }
+    .super-glass-card {
+        padding: 40px 25px;
+    }
+}
+
+@media (max-height: 700px) {
+    .super-glass-card { padding: 30px 25px; }
+    .logo-container { width: 100px; height: 100px; margin-bottom: 15px; }
+    .brand-name { margin-bottom: 20px; }
+}
