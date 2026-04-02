@@ -1,0 +1,23 @@
+# node modules
+node_modules/
+
+# env secrets
+.env
+
+logs/
+data/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+whatsapp_auth/
+# OS
+.DS_Store
+npm-debug.log*
+
+# build
+dist/
+build/
+
+# pm2
+.pm2/
+config/settings.json
